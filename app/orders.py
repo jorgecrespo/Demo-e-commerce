@@ -11,5 +11,8 @@ def create_order_total(items: list[OrderItemRequest], products: ProductRepositor
         product = products.get(item.product_id)
         if product is None:
             raise ValueError("Producto inexistente.")
-        total += product.price * item.quantity
+        line_total = product.price * item.quantity
+        if item.quantity >= 10:
+            line_total *= Decimal("0.9")
+        total += line_total
     return total

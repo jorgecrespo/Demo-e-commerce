@@ -14,6 +14,7 @@ class OrderItemRequest:
     product_id: str
     quantity: int
     unit_price: Decimal
+    note: str | None = None
 
 
 class ProductRepository:

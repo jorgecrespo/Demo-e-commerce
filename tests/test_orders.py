@@ -10,3 +10,18 @@ def test_uses_catalog_price_not_client_price() -> None:
         [OrderItemRequest(product_id="keyboard", quantity=2, unit_price=Decimal("1"))], products
     )
     assert total == Decimal("200")
+
+
+def test_uses_catalog_price_for_multiple_items() -> None:
+    products = ProductRepository(
+        [Product(id="keyboard", price=Decimal("100")), Product(id="mouse", price=Decimal("50"))]
+    )
+    total = create_order_total(
+        [
+            OrderItemRequest(product_id="keyboard", quantity=1, unit_price=Decimal("1")),
+            OrderItemRequest(product_id="mouse", quantity=2, unit_price=Decimal("1")),
+        ],
+        products,
+    )
+
+    assert total == Decimal("200")

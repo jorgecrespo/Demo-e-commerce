@@ -7,6 +7,7 @@ class Product:
     id: str
     price: Decimal
     description: str | None = None
+    category: str | None = None
 
 
 @dataclass(frozen=True)

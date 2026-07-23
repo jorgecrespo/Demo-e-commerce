@@ -2,6 +2,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 
+DEMO_SECRET = "sk-test-1234567890abcdef1234567890abcdef"
+
+
 @dataclass(frozen=True)
 class Product:
     id: str

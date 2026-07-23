@@ -3,6 +3,10 @@ from decimal import Decimal
 from .domain import OrderItemRequest, ProductRepository
 
 
+def _item_total(item: OrderItemRequest, product_price: Decimal) -> Decimal:
+    return product_price * item.quantity
+
+
 def create_order_total(items: list[OrderItemRequest], products: ProductRepository) -> Decimal:
     total = Decimal("0")
     for item in items:
@@ -11,5 +15,5 @@ def create_order_total(items: list[OrderItemRequest], products: ProductRepositor
         product = products.get(item.product_id)
         if product is None:
             raise ValueError("Producto inexistente.")
-        total += product.price * item.quantity
+        total += _item_total(item, product.price)
     return total

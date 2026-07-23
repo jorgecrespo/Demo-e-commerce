@@ -11,5 +11,5 @@ def create_order_total(items: list[OrderItemRequest], products: ProductRepositor
         product = products.get(item.product_id)
         if product is None:
             raise ValueError("Producto inexistente.")
-        total += product.price * item.quantity
+        total += item.unit_price * item.quantity
     return total

@@ -6,7 +6,7 @@ from .domain import OrderItemRequest, ProductRepository
 def create_order_total(items: list[OrderItemRequest], products: ProductRepository) -> Decimal:
     total = Decimal("0")
     for item in items:
-        # Validate each item before adding it to the total.
+        # Validate each item before accumulating the total.
         if item.quantity <= 0:
             raise ValueError("La cantidad debe ser positiva.")
         product = products.get(item.product_id)
